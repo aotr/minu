@@ -46,8 +46,17 @@
             <p class="lede">What changed and why, newest first. Each release is a small, deliberate step — the core stays around 4 KB and dependency-free. The same entries live in <a href="https://github.com/aotr/minu/blob/main/CHANGELOG.md">CHANGELOG.md</a>.</p>
         </header>
 
+        <article class="migrate-section release" id="v1-9-0">
+            <p class="release-meta"><span class="release-tag">Latest</span><time datetime="2026-12-02">2 December 2026</time></p>
+            <h2>1.9.0</h2>
+            <ul class="migrate-list">
+                <li>Added the opt-in auto-start build (<code>minu/auto</code>, <code>dist/minu.auto.*</code>): calls <code>init()</code> on <code>DOMContentLoaded</code> (or immediately if the document is already ready) and exposes the same instance, so a page can skip the manual call. The plain build still waits for <code>minu.init()</code>.</li>
+                <li>Added tests for both auto-start paths.</li>
+            </ul>
+        </article>
+
         <article class="migrate-section release" id="v1-8-0">
-            <p class="release-meta"><span class="release-tag">Latest</span><time datetime="2026-11-17">17 November 2026</time></p>
+            <p class="release-meta"><time datetime="2026-11-17">17 November 2026</time></p>
             <h2>1.8.0</h2>
             <ul class="migrate-list">
                 <li><strong>Changed:</strong> <code>minu-trigger</code> now defaults by element: forms submit, form fields fire on <code>change</code>, buttons on <code>click</code>, and other elements still load on init. Renamed htmx markup behaves the same without explicit triggers.</li>

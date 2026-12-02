@@ -19,7 +19,7 @@ minu.init();
 CDN:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/minu@1.8.0/dist/minu.min.js"
+<script src="https://cdn.jsdelivr.net/npm/minu@1.9.0/dist/minu.min.js"
         integrity="sha384-2R0zeIHughFybo/BG5fVmkUimX5HvrAPvBPdQCnRFPIQ04vJBzyNnx4V1RvJaJGL"
         crossorigin="anonymous"></script>
 <script>minu.init();</script>
@@ -28,8 +28,18 @@ CDN:
 ESM CDN:
 
 ```js
-import minu from 'https://cdn.jsdelivr.net/npm/minu@1.8.0/dist/minu.esm.mjs';
+import minu from 'https://cdn.jsdelivr.net/npm/minu@1.9.0/dist/minu.esm.mjs';
 minu.init();
+```
+
+Auto-start build (runs `init()` on DOM ready):
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/minu@1.9.0/dist/minu.auto.min.js"></script>
+```
+
+```js
+import minu from 'minu/auto'; // initializes on import
 ```
 
 Secure build:
@@ -45,13 +55,13 @@ minu.init();
 
 ```html
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/minu@1.8.0/dist/minu.secure.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/minu@1.9.0/dist/minu.secure.min.js"></script>
 <script>minu.init();</script>
 ```
 
 ## Initialize
 
-Call `minu.init()` after the DOM is ready. Repeated calls are idempotent.
+Call `minu.init()` after the DOM is ready. Repeated calls are idempotent. Or import `minu/auto`, which calls it on DOM ready for you.
 
 ```js
 minu.init();
@@ -294,8 +304,8 @@ minu.init();
 CDN:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/minu@1.8.0/dist/minu.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/minu@1.8.0/dist/minu.morph.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/minu@1.9.0/dist/minu.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/minu@1.9.0/dist/minu.morph.min.js"></script>
 <script>
     minu.registerSwap('morph', minuMorph);
     minu.init();

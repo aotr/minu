@@ -20,10 +20,16 @@ npm install minu
 ```
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/minu@1.8.0/dist/minu.min.js"
+<script src="https://cdn.jsdelivr.net/npm/minu@1.9.0/dist/minu.min.js"
         integrity="sha384-2R0zeIHughFybo/BG5fVmkUimX5HvrAPvBPdQCnRFPIQ04vJBzyNnx4V1RvJaJGL"
         crossorigin="anonymous"></script>
 <script>minu.init();</script>
+```
+
+Auto-start (no `init()` call):
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/minu@1.9.0/dist/minu.auto.min.js"></script>
 ```
 
 ## Ten-second example

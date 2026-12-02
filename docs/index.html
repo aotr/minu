@@ -35,7 +35,7 @@
 
     <section class="masthead">
         <div class="masthead-copy">
-            <p class="eyebrow">v<span data-release="version">1.8.0</span> · <span data-release="gzipLabel">4.1 KB</span> gzip · zero runtime deps</p>
+            <p class="eyebrow">v<span data-release="version">1.9.0</span> · <span data-release="gzipLabel">4.1 KB</span> gzip · zero runtime deps</p>
             <h1>HTML fragments,<br><em>not a framework.</em></h1>
             <p class="lede">Minu fetches server-rendered HTML and puts it where it belongs. Forms, polling, out-of-band updates, and SSE without a SPA, a router, or a build step.</p>
             <div class="masthead-actions">
@@ -138,7 +138,7 @@
                 <a href="#typescript">TypeScript</a>
                 <a href="#examples">Examples</a>
             </nav>
-            <p class="api-version">v<span data-release="version">1.8.0</span> · <span data-release="gzipLabel">4.1 KB</span> gzip</p>
+            <p class="api-version">v<span data-release="version">1.9.0</span> · <span data-release="gzipLabel">4.1 KB</span> gzip</p>
         </aside>
 
         <div class="api-content">
@@ -158,19 +158,28 @@
 minu.init();</code></pre>
 
                 <h3>CDN</h3>
-                <pre><code>&lt;script src="https://cdn.jsdelivr.net/npm/minu@1.8.0/dist/minu.min.js"
+                <pre><code>&lt;script src="https://cdn.jsdelivr.net/npm/minu@1.9.0/dist/minu.min.js"
         integrity="sha384-2R0zeIHughFybo/BG5fVmkUimX5HvrAPvBPdQCnRFPIQ04vJBzyNnx4V1RvJaJGL"
         crossorigin="anonymous"&gt;&lt;/script&gt;
 &lt;script&gt;minu.init();&lt;/script&gt;</code></pre>
                 <p>
                     Also available from
-                    <a href="https://unpkg.com/minu@1.8.0/dist/minu.min.js">unpkg</a>.
+                    <a href="https://unpkg.com/minu@1.9.0/dist/minu.min.js">unpkg</a>.
                     Pin a version in production.
                 </p>
 
                 <h3>ESM from CDN</h3>
-                <pre><code>import minu from 'https://cdn.jsdelivr.net/npm/minu@1.8.0/dist/minu.esm.mjs';
+                <pre><code>import minu from 'https://cdn.jsdelivr.net/npm/minu@1.9.0/dist/minu.esm.mjs';
 minu.init();</code></pre>
+
+                <h3>Auto-start build</h3>
+                <p>
+                    The plain build waits for <code>minu.init()</code>. The auto
+                    build calls it on <code>DOMContentLoaded</code> for pages that
+                    do not need control over startup.
+                </p>
+                <pre><code>&lt;script src="https://cdn.jsdelivr.net/npm/minu@1.9.0/dist/minu.auto.min.js"&gt;&lt;/script&gt;</code></pre>
+                <pre><code>import minu from 'minu/auto'; // initializes on import</code></pre>
 
                 <h3>Secure build</h3>
                 <p>
@@ -182,7 +191,7 @@ minu.init();</code></pre>
                 <pre><code>import minu from 'minu/secure';
 minu.init();</code></pre>
                 <pre><code>&lt;script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"&gt;&lt;/script&gt;
-&lt;script src="https://cdn.jsdelivr.net/npm/minu@1.8.0/dist/minu.secure.min.js"&gt;&lt;/script&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/minu@1.9.0/dist/minu.secure.min.js"&gt;&lt;/script&gt;
 &lt;script&gt;minu.init();&lt;/script&gt;</code></pre>
             </section>
 
@@ -191,7 +200,8 @@ minu.init();</code></pre>
                 <p>
                     Call <code>minu.init()</code> once after the DOM is ready. It finds
                     elements matching the default selector and binds their triggers.
-                    Repeated calls do not double-bind.
+                    Repeated calls do not double-bind. For pages that never call it,
+                    load the <a href="#install">auto-start build</a> instead.
                 </p>
                 <pre><code>minu.init();
 // or a narrower scope:
@@ -299,8 +309,8 @@ minu.init();
                     registration. From a CDN, the browser bundle exposes
                     <code>minuMorph</code>:
                 </p>
-                <pre><code>&lt;script src="https://cdn.jsdelivr.net/npm/minu@1.8.0/dist/minu.min.js"&gt;&lt;/script&gt;
-&lt;script src="https://cdn.jsdelivr.net/npm/minu@1.8.0/dist/minu.morph.min.js"&gt;&lt;/script&gt;
+                <pre><code>&lt;script src="https://cdn.jsdelivr.net/npm/minu@1.9.0/dist/minu.min.js"&gt;&lt;/script&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/minu@1.9.0/dist/minu.morph.min.js"&gt;&lt;/script&gt;
 &lt;script&gt;
     minu.registerSwap('morph', minuMorph);
     minu.init();

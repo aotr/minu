@@ -1,7 +1,7 @@
 {
   "name": "minu",
-  "version": "1.8.0",
-  "description": "Lightweight HTML fragment loader \u2014 AJAX, polling, and live SSE content with zero dependencies",
+  "version": "1.9.0",
+  "description": "Lightweight HTML fragment loader — AJAX, polling, and live SSE content with zero dependencies",
   "main": "dist/minu.min.js",
   "module": "dist/minu.esm.mjs",
   "exports": {
@@ -19,6 +19,11 @@
       "types": "./morph.d.ts",
       "import": "./dist/minu.morph.esm.mjs",
       "require": "./dist/minu.morph.min.js"
+    },
+    "./auto": {
+      "types": "./index.d.ts",
+      "import": "./dist/minu.auto.esm.mjs",
+      "require": "./dist/minu.auto.min.js"
     }
   },
   "files": [
@@ -32,7 +37,9 @@
     "LICENSE"
   ],
   "types": "index.d.ts",
-  "sideEffects": false,
+  "sideEffects": [
+    "./dist/minu.auto.esm.mjs"
+  ],
   "scripts": {
     "build": "node build.js",
     "dev": "node build.js",

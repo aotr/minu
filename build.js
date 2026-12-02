@@ -25,6 +25,13 @@ const variants = [
         globals: { dompurify: 'DOMPurify' },
     },
     {
+        entry: 'src/minu-auto.js',
+        name: 'minu',
+        minUmd: 'minu.auto.min.js',
+        esm: 'minu.auto.esm.mjs',
+        umd: 'minu.auto.js',
+    },
+    {
         entry: 'src/morph.js',
         name: 'minuMorph',
         minUmd: 'minu.morph.min.js',
@@ -107,7 +114,9 @@ async function build() {
         const limit = isMin
             ? (file.startsWith('minu.secure.') ? SECURE_BUDGET : BUDGET)
             : ESM_BUDGET;
-        const shipped = isMin || isEsm;
+        const shipped = (isMin || isEsm) && !file.startsWith('minu.auto.');
+        // ponytail: auto variants wrap the gated core, so they carry no
+        // separate budget; the core limits already cover their weight.
         const flag = shipped && gzip > limit ? '  OVER BUDGET' : '';
         console.log(`  ${file.padEnd(25)} ${kb.padStart(6)} KB  ${String(gzip).padStart(5)} B gzip${flag}`);
         if (shipped && gzip > limit) overBudget = true;

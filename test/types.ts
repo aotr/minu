@@ -1,7 +1,9 @@
 import minu from 'minu';
 import morph from 'minu/morph';
+import autoMinu from 'minu/auto';
 
 minu.init();
+autoMinu.init();
 minu.config({ headers: { 'X-Test': '1' }, timeout: 1000, credentials: 'include' });
 minu.reloadComponents(['#a', '#b']);
 minu.reloadComponent('#a');

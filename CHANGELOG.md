@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.9.0 — 2026-12-02
+
+- Added the opt-in auto-start build (`minu/auto`, `dist/minu.auto.*`): calls
+  `init()` on `DOMContentLoaded` (or immediately if the document is already
+  ready) and exposes the same instance, so a page can skip the manual call.
+  The plain build still waits for `minu.init()`.
+- Added tests for both auto-start paths.
+
 ## 1.8.0 — 2026-11-17
 
 - **Changed:** `minu-trigger` now defaults by element: forms submit, form

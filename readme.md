@@ -16,7 +16,7 @@ framework. Your server keeps returning HTML; Minu puts it where it belongs.
 **CDN (UMD):**
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/minu@1.8.0/dist/minu.min.js"
+<script src="https://cdn.jsdelivr.net/npm/minu@1.9.0/dist/minu.min.js"
         integrity="sha384-2R0zeIHughFybo/BG5fVmkUimX5HvrAPvBPdQCnRFPIQ04vJBzyNnx4V1RvJaJGL"
         crossorigin="anonymous"></script>
 <script>
@@ -25,12 +25,12 @@ framework. Your server keeps returning HTML; Minu puts it where it belongs.
 ```
 
 Also available from unpkg:
-`https://unpkg.com/minu@1.8.0/dist/minu.min.js`
+`https://unpkg.com/minu@1.9.0/dist/minu.min.js`
 
 **CDN (ESM):**
 
 ```js
-import minu from 'https://cdn.jsdelivr.net/npm/minu@1.8.0/dist/minu.esm.mjs';
+import minu from 'https://cdn.jsdelivr.net/npm/minu@1.9.0/dist/minu.esm.mjs';
 minu.init();
 ```
 
@@ -48,6 +48,18 @@ const minu = require('minu');   // CommonJS
 // or: import minu from 'minu'; // ESM
 minu.init();
 ```
+
+**Auto-start build (no `init()` call):**
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/minu@1.9.0/dist/minu.auto.min.js"
+        integrity="sha384-PtdA6UWmHamE1ngU8ckQPZe4qS8APs2Nbp95PvSIp/WMr4Ef27roPjJFhzndjzu6"
+        crossorigin="anonymous"></script>
+```
+
+`minu/auto` calls `minu.init()` on `DOMContentLoaded` (or immediately if the
+document is already ready) and exposes the same instance. Use the plain build
+when you register plugins like `minu/morph` or want to control startup timing.
 
 ## Usage
 
@@ -195,8 +207,8 @@ minu.init();
 From a CDN, the browser bundle exposes `minuMorph`:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/minu@1.8.0/dist/minu.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/minu@1.8.0/dist/minu.morph.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/minu@1.9.0/dist/minu.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/minu@1.9.0/dist/minu.morph.min.js"></script>
 <script>
     minu.registerSwap('morph', minuMorph);
     minu.init();
@@ -360,7 +372,7 @@ CDN secure build:
 
 ```html
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/minu@1.8.0/dist/minu.secure.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/minu@1.9.0/dist/minu.secure.min.js"></script>
 <script>minu.init();</script>
 ```
 
