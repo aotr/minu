@@ -47,6 +47,47 @@
     font: 0.72rem var(--mono);
 }
 
+.doc-versions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 0.65rem;
+    align-items: baseline;
+    margin: 0 0 0.8rem;
+    color: var(--muted);
+    font: 0.72rem var(--mono);
+    letter-spacing: 0.03em;
+}
+
+.doc-versions a {
+    color: var(--muted);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+}
+
+.doc-versions a:hover,
+.doc-versions a[aria-current="true"] {
+    color: var(--ink);
+    border-bottom-color: currentColor;
+}
+
+.archive-note {
+    border-bottom: 1px solid var(--line);
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 0.82rem;
+    text-align: center;
+}
+
+.archive-note p {
+    width: min(1240px, calc(100% - 3rem));
+    margin: 0 auto;
+    padding: 0.55rem 0;
+}
+
+.archive-note a {
+    color: var(--acid);
+}
+
 .api-content {
     min-width: 0;
 }
@@ -120,6 +161,8 @@
 }
 
 .api-content table {
+    display: block;
+    overflow-x: auto;
     width: 100%;
     margin: 1rem 0;
     border-collapse: collapse;
